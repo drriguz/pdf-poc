@@ -1,0 +1,65 @@
+services:
+  # ── API ──
+  api:
+    build:
+      context: ..
+      dockerfile: deploy/api.Dockerfile
+
+  # ── Frontends ──
+  cnsd:
+    build:
+      context: ..
+      dockerfile: deploy/cra.Dockerfile
+      args:
+        APP_NAME: cnsd
+        PUBLIC_URL: /pdf-poc/cnsd
+
+  p1:
+    build:
+      context: ..
+      dockerfile: deploy/cra.Dockerfile
+      args:
+        APP_NAME: p1
+        PUBLIC_URL: /pdf-poc/p1
+        REACT_APP_PDF_API_URL: /pdf-poc/api/convert
+
+  p2:
+    build:
+      context: ..
+      dockerfile: deploy/vite.Dockerfile
+      args:
+        APP_NAME: p2
+        BASE_PATH: /pdf-poc/p2/
+        VITE_PDF_API_URL: /pdf-poc/api/convert
+
+  p3:
+    build:
+      context: ..
+      dockerfile: deploy/vite.Dockerfile
+      args:
+        APP_NAME: p3
+        BASE_PATH: /pdf-poc/p3/
+        VITE_PDF_API_URL: /pdf-poc/api/convert
+
+  p4:
+    build:
+      context: ..
+      dockerfile: deploy/vite.Dockerfile
+      args:
+        APP_NAME: p4
+        BASE_PATH: /pdf-poc/p4/
+
+  # ── Reverse proxy ──
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "9080:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - api
+      - cnsd
+      - p1
+      - p2
+      - p3
+      - p4

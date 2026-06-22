@@ -1,0 +1,13 @@
+server:
+  port: 8080
+
+spring:
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+
+pdf:
+  default-dpi: 150
+  download-timeout-seconds: 30
+  max-pages-per-request: 50
