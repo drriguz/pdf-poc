@@ -1,8 +1,8 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { Document, Page, pdfjs } from 'react-pdf';
 
-// react-pdf 4.2.0 uses pdfjs-dist 2.5.x — point worker to CDN
-pdfjs.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.min.js`;
+// react-pdf 4.2.0 uses pdfjs-dist 2.x — local worker (bundled in public/)
+pdfjs.GlobalWorkerOptions.workerSrc = `${process.env.PUBLIC_URL}/pdf.worker.min.js`;
 
 function TermsheetViewer({ pdfUrl }) {
   const [numPages, setNumPages] = useState(null);
